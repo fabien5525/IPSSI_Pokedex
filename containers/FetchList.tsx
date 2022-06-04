@@ -3,7 +3,7 @@ import { QueryClient, useQuery, QueryClientProvider } from "react-query";
 import { Loader, PokemonItem } from "components";
 import { useApp } from "contexts/AppContext";
 
-const Fetch = () => {
+const FetchListOfPokemons = () => {
   const { setPokemons } = useApp();
 
   const {
@@ -59,13 +59,13 @@ const List = () => {
 const FetchList = () => {
   const { pokemons } = useApp();
 
-  console.warn(pokemons);
+  //console.warn(pokemons);
 
   if (pokemons.length === 0) {
     const queryClient = new QueryClient();
     return (
       <QueryClientProvider client={queryClient}>
-        <Fetch />
+        <FetchListOfPokemons />
       </QueryClientProvider>
     );
   } else {
